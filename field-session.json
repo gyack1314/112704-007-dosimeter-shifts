@@ -1,0 +1,239 @@
+{
+  "inventory": {
+    "policy": {
+      "D1": {
+        "period": [
+          0,
+          60
+        ],
+        "max_points": 100,
+        "windows": {
+          "press-a": {
+            "rate_upper": 8,
+            "parallel": 1
+          },
+          "finish": {
+            "rate_upper": 2,
+            "parallel": 2
+          }
+        }
+      }
+    },
+    "devices": {
+      "d1": {
+        "profile": "F-fast",
+        "cal": "Cal9"
+      },
+      "d2": {
+        "profile": "F-slow",
+        "cal": "Cal4"
+      }
+    },
+    "staff": [
+      "P17",
+      "P18",
+      "P19"
+    ]
+  },
+  "events": [
+    [
+      0,
+      "desk",
+      "lend",
+      {
+        "device": "d1",
+        "person": "P17",
+        "interval": [
+          0,
+          19
+        ],
+        "loan": "l1"
+      }
+    ],
+    [
+      1,
+      "d1",
+      "configuration",
+      {
+        "cal": "Cal9",
+        "profile": "F-fast",
+        "effective": 0
+      }
+    ],
+    [
+      2,
+      "gate",
+      "entry",
+      {
+        "person": "P17",
+        "area": "press-a",
+        "range": [
+          2,
+          11
+        ]
+      }
+    ],
+    [
+      12,
+      "d1",
+      "sample",
+      {
+        "id": "s1",
+        "interval": [
+          0,
+          12
+        ],
+        "buckets": [
+          4,
+          5,
+          3,
+          1
+        ],
+        "wear": true,
+        "cal": "Cal9",
+        "profile": "F-fast"
+      }
+    ],
+    [
+      16,
+      "desk",
+      "lend",
+      {
+        "device": "d1",
+        "person": "P18",
+        "interval": [
+          19,
+          40
+        ],
+        "loan": "l2"
+      }
+    ],
+    [
+      17,
+      "desk",
+      "request",
+      {
+        "id": "access1",
+        "person": "P17",
+        "area": "press-a",
+        "interval": [
+          27,
+          33
+        ]
+      }
+    ],
+    [
+      18,
+      "desk",
+      "request",
+      {
+        "id": "access2",
+        "person": "P18",
+        "area": "press-a",
+        "interval": [
+          26,
+          31
+        ]
+      }
+    ],
+    [
+      19,
+      "d1",
+      "disconnect",
+      {}
+    ],
+    [
+      22,
+      "gate",
+      "entry",
+      {
+        "person": "P18",
+        "area": "finish",
+        "range": [
+          19,
+          23
+        ]
+      }
+    ],
+    [
+      24,
+      "d1",
+      "sample",
+      {
+        "id": "s2",
+        "interval": [
+          12,
+          24
+        ],
+        "buckets": [
+          12,
+          15,
+          21,
+          6
+        ],
+        "wear": true,
+        "cal": "Cal9",
+        "profile": "F-fast",
+        "missing": [
+          [
+            18,
+            21
+          ]
+        ]
+      }
+    ],
+    [
+      25,
+      "field",
+      "wear_correction",
+      {
+        "device": "d1",
+        "person": "P19",
+        "interval": [
+          17,
+          23
+        ],
+        "reason": "班组确认戴错编号"
+      }
+    ],
+    [
+      26,
+      "gate",
+      "entry",
+      {
+        "person": "P18",
+        "area": "press-a",
+        "range": [
+          26,
+          28
+        ]
+      }
+    ],
+    [
+      27,
+      "d1",
+      "configuration",
+      {
+        "profile": "F-slow",
+        "cal": "Cal9",
+        "effective": 22
+      }
+    ],
+    [
+      29,
+      "desk",
+      "inspect",
+      {
+        "requests": [
+          "access1",
+          "access2"
+        ],
+        "people": [
+          "P17",
+          "P18",
+          "P19"
+        ]
+      }
+    ]
+  ]
+}
